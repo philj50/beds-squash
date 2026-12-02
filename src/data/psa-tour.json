@@ -1,6 +1,15 @@
 {
-  "checkedAt": "2026-11-30T21:26:39.245Z",
+  "checkedAt": "2026-12-02T05:48:21.605Z",
   "events": [
+    {
+      "title": "The Bristol Open 2027",
+      "start": "2027-02-10",
+      "end": "2027-02-14",
+      "venue": "Bristol",
+      "level": "",
+      "prize": "$6,000",
+      "url": "https://www.psasquashtour.com/tournament/the-bristol-open-2027/"
+    },
     {
       "title": "Olliers Solicitors Northern Open 2027",
       "start": "2027-02-17",
@@ -31,28 +40,28 @@
   ],
   "videos": [
     {
-      "id": "1SWVRjI5a5U",
-      "title": "Oh my WORD! 🔥 Spectacular from Perez💥",
-      "published": "2026-11-30T17:55:34+00:00",
-      "url": "https://www.youtube.com/watch?v=1SWVRjI5a5U"
+      "id": "zvVRe7inmk4",
+      "title": "THIS RALLY 🤯🔥6️⃣0️⃣ seconds of unreal squash!",
+      "published": "2026-12-01T21:00:01+00:00",
+      "url": "https://www.youtube.com/watch?v=zvVRe7inmk4"
     },
     {
-      "id": "dCzcao4aYTs",
-      "title": "🇲🇾 Subramaniam v Dominguez 🇪🇸 | Hong Kong Open 2026 | ROUND 1 HIGHLIGHTS",
-      "published": "2026-11-30T15:49:54+00:00",
-      "url": "https://www.youtube.com/watch?v=dCzcao4aYTs"
+      "id": "tryItwyPx9Y",
+      "title": "Sooo deceptive from Victor Crouin 👀😮‍💨",
+      "published": "2026-12-01T16:58:26+00:00",
+      "url": "https://www.youtube.com/watch?v=tryItwyPx9Y"
     },
     {
-      "id": "KwQ1wj4cxXY",
-      "title": "🇫🇷 Scianimanico v Coll 🇳🇿 | Hong Kong Open 2026 | ROUND 1 HIGHLIGHTS",
-      "published": "2026-11-30T15:49:51+00:00",
-      "url": "https://www.youtube.com/watch?v=KwQ1wj4cxXY"
+      "id": "QYoAIzAaooM",
+      "title": "🇫🇷 Crouin v Masotti 🇫🇷 | Hong Kong Open 2026 | ROUND 2 HIGHLIGHTS",
+      "published": "2026-12-01T15:31:33+00:00",
+      "url": "https://www.youtube.com/watch?v=QYoAIzAaooM"
     },
     {
-      "id": "ekAVagjKBzw",
-      "title": "🇭🇰 Lau v Malik 🏴󠁧󠁢󠁥󠁮󠁧󠁿 | Hong Kong Open 2026 | ROUND 1 HIGHLIGHTS",
-      "published": "2026-11-30T15:49:49+00:00",
-      "url": "https://www.youtube.com/watch?v=ekAVagjKBzw"
+      "id": "JHY-yN2-sXM",
+      "title": "🇪🇬 Asal v Elnasawany 🇪🇬 | Hong Kong Open 2026 | ROUND 2 HIGHLIGHTS",
+      "published": "2026-12-01T15:29:42+00:00",
+      "url": "https://www.youtube.com/watch?v=JHY-yN2-sXM"
     }
   ]
 }
