@@ -354,6 +354,12 @@
       "grade": "B Grade"
     },
     {
+      "name": "Paul Dickens",
+      "club": "",
+      "seed": "",
+      "grade": "B Grade"
+    },
+    {
       "name": "Simon Bloomfield",
       "club": "",
       "seed": "",
@@ -624,5 +630,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-02T03:54:23.800Z"
+  "syncedAt": "2026-12-03T08:38:03.536Z"
 }
