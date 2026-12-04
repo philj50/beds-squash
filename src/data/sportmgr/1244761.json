@@ -150,6 +150,12 @@
       "grade": "A Grade"
     },
     {
+      "name": "Steve Hossent",
+      "club": "",
+      "seed": "",
+      "grade": "A Grade"
+    },
+    {
       "name": "Steven Davies",
       "club": "",
       "seed": "",
@@ -178,6 +184,12 @@
       "club": "",
       "seed": "",
       "grade": "Ladies A Grade"
+    },
+    {
+      "name": "Dele Vincent",
+      "club": "",
+      "seed": "",
+      "grade": "Ladies B Grade"
     },
     {
       "name": "Emily Maclean",
@@ -630,5 +642,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-03T08:38:03.536Z"
+  "syncedAt": "2026-12-04T09:51:23.633Z"
 }
