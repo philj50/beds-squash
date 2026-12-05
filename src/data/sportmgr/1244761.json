@@ -300,12 +300,6 @@
       "grade": "B Grade"
     },
     {
-      "name": "Jonathan Kefford",
-      "club": "",
-      "seed": "",
-      "grade": "B Grade"
-    },
-    {
       "name": "Jonny Richens",
       "club": "",
       "seed": "",
@@ -486,6 +480,12 @@
       "grade": "C Grade"
     },
     {
+      "name": "Jonathan Kefford",
+      "club": "",
+      "seed": "",
+      "grade": "C Grade"
+    },
+    {
       "name": "Karl Culver",
       "club": "",
       "seed": "",
@@ -642,5 +642,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-05T01:29:52.323Z"
+  "syncedAt": "2026-12-05T16:03:57.596Z"
 }
