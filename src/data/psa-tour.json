@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T17:14:38.811Z",
+  "checkedAt": "2026-12-06T17:11:00.020Z",
   "events": [
     {
       "title": "The Bristol Open 2027",
@@ -40,6 +40,18 @@
   ],
   "videos": [
     {
+      "id": "6m8DrjubP3g",
+      "title": "🇪🇬 ElSherbini v El Hammamy 🇪🇬 | Hong Kong Open 2026 | FINAL HIGHLIGHTS",
+      "published": "2026-12-06T13:45:00+00:00",
+      "url": "https://www.youtube.com/watch?v=6m8DrjubP3g"
+    },
+    {
+      "id": "if-mmfOFCyk",
+      "title": "🇳🇿 Coll v Asal 🇪🇬 | Hong Kong Open 2026 | FINAL HIGHLIGHTS",
+      "published": "2026-12-06T13:44:57+00:00",
+      "url": "https://www.youtube.com/watch?v=if-mmfOFCyk"
+    },
+    {
       "id": "cDtSXyZ-ZWY",
       "title": "🇪🇬 Zakaria v Coll 🇳🇿 | Hong Kong Open 2026 | SEMI-FINAL HIGHLIGHTS",
       "published": "2026-12-05T16:53:02+00:00",
@@ -50,18 +62,6 @@
       "title": "🇲🇾 Subramaniam v El Hammamy 🇪🇬 | Hong Kong Open 2026 | SEMI-FINAL HIGHLIGHTS",
       "published": "2026-12-05T16:51:25+00:00",
       "url": "https://www.youtube.com/watch?v=gQ--7HzJkw4"
-    },
-    {
-      "id": "DVwwLhXq2is",
-      "title": "🇪🇬 Aboelkheir v ElSherbini 🇪🇬 | Hong Kong Open 2026 | SEMI-FINAL HIGHLIGHTS",
-      "published": "2026-12-05T16:50:13+00:00",
-      "url": "https://www.youtube.com/watch?v=DVwwLhXq2is"
-    },
-    {
-      "id": "rNrU2ebeW1U",
-      "title": "🇵🇪 Elias v Asal 🇪🇬 | Hong Kong Open 2026 | SEMI-FINAL HIGHLIGHTS",
-      "published": "2026-12-05T16:48:51+00:00",
-      "url": "https://www.youtube.com/watch?v=rNrU2ebeW1U"
     }
   ]
 }
