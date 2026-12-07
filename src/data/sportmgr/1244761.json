@@ -360,6 +360,12 @@
       "grade": "B Grade"
     },
     {
+      "name": "Oliwier Kaczkowski",
+      "club": "",
+      "seed": "",
+      "grade": "B Grade"
+    },
+    {
       "name": "Paul Dickens",
       "club": "",
       "seed": "",
@@ -642,5 +648,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-06T16:06:00.084Z"
+  "syncedAt": "2026-12-07T00:53:24.254Z"
 }
