@@ -66,6 +66,12 @@
       "grade": "A Grade"
     },
     {
+      "name": "Jake Joyce",
+      "club": "",
+      "seed": "",
+      "grade": "A Grade"
+    },
+    {
       "name": "Jonathan Towers",
       "club": "",
       "seed": "",
@@ -648,5 +654,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-07T00:53:24.254Z"
+  "syncedAt": "2026-12-07T20:27:27.863Z"
 }
