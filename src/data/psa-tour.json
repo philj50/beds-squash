@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T20:28:55.359Z",
+  "checkedAt": "2026-12-09T23:28:20.462Z",
   "events": [
     {
       "title": "The Bristol Open 2027",
@@ -25,7 +25,7 @@
       "end": "2027-04-04",
       "venue": "London",
       "level": "World Championships",
-      "prize": "$749,825",
+      "prize": "$750,000",
       "url": "https://www.psasquashtour.com/tournament/psa-world-championships-2026-2027/"
     },
     {
@@ -40,6 +40,18 @@
   ],
   "videos": [
     {
+      "id": "f-l5coN7CNE",
+      "title": "GLUED to the side wall! 🤯",
+      "published": "2026-12-09T12:02:15+00:00",
+      "url": "https://www.youtube.com/watch?v=f-l5coN7CNE"
+    },
+    {
+      "id": "4s7MeZlfdTk",
+      "title": "You don’t want to miss this… 😮‍💨",
+      "published": "2026-12-09T11:09:01+00:00",
+      "url": "https://www.youtube.com/watch?v=4s7MeZlfdTk"
+    },
+    {
       "id": "pRsIoFjmILU",
       "title": "Sivasangari Subramaniam on her Asian Games Win and her Olympic Dream 🇲🇾",
       "published": "2026-12-08T17:00:17+00:00",
@@ -50,18 +62,6 @@
       "title": "How BRILLIANT is this?! 😮‍💨",
       "published": "2026-12-08T16:13:03+00:00",
       "url": "https://www.youtube.com/watch?v=QGdmRF244hE"
-    },
-    {
-      "id": "6m8DrjubP3g",
-      "title": "🇪🇬 ElSherbini v El Hammamy 🇪🇬 | Hong Kong Open 2026 | FINAL HIGHLIGHTS",
-      "published": "2026-12-06T13:45:00+00:00",
-      "url": "https://www.youtube.com/watch?v=6m8DrjubP3g"
-    },
-    {
-      "id": "if-mmfOFCyk",
-      "title": "🇳🇿 Coll v Asal 🇪🇬 | Hong Kong Open 2026 | FINAL HIGHLIGHTS",
-      "published": "2026-12-06T13:44:57+00:00",
-      "url": "https://www.youtube.com/watch?v=if-mmfOFCyk"
     }
   ]
 }
