@@ -186,6 +186,12 @@
       "grade": "Ladies A Grade"
     },
     {
+      "name": "Jolanta Hawryluk",
+      "club": "",
+      "seed": "",
+      "grade": "Ladies A Grade"
+    },
+    {
       "name": "Rachael Hamp",
       "club": "",
       "seed": "",
@@ -654,5 +660,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-10T23:43:00.008Z"
+  "syncedAt": "2026-12-12T00:06:35.513Z"
 }
