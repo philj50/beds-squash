@@ -60,6 +60,12 @@
       "grade": "A Grade"
     },
     {
+      "name": "Declan Osborn",
+      "club": "",
+      "seed": "",
+      "grade": "A Grade"
+    },
+    {
       "name": "Gbenga Adeyi",
       "club": "",
       "seed": "",
@@ -150,6 +156,12 @@
       "grade": "A Grade"
     },
     {
+      "name": "Samson Asade",
+      "club": "",
+      "seed": "",
+      "grade": "A Grade"
+    },
+    {
       "name": "Samuel Morris",
       "club": "",
       "seed": "",
@@ -193,6 +205,12 @@
     },
     {
       "name": "Rachael Hamp",
+      "club": "",
+      "seed": "",
+      "grade": "Ladies A Grade"
+    },
+    {
+      "name": "Sophie Cable",
       "club": "",
       "seed": "",
       "grade": "Ladies A Grade"
@@ -324,6 +342,12 @@
       "grade": "B Grade"
     },
     {
+      "name": "Josh Anwar",
+      "club": "",
+      "seed": "",
+      "grade": "B Grade"
+    },
+    {
       "name": "Lewis Noble",
       "club": "",
       "seed": "",
@@ -349,6 +373,12 @@
     },
     {
       "name": "Michael Collins",
+      "club": "",
+      "seed": "",
+      "grade": "B Grade"
+    },
+    {
+      "name": "Mohammed Zaman",
       "club": "",
       "seed": "",
       "grade": "B Grade"
@@ -576,6 +606,12 @@
       "grade": "C Grade"
     },
     {
+      "name": "Tony Ho",
+      "club": "",
+      "seed": "",
+      "grade": "C Grade"
+    },
+    {
       "name": "Yomi Obisesan",
       "club": "",
       "seed": "",
@@ -660,5 +696,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-12T22:53:50.239Z"
+  "syncedAt": "2026-12-13T22:31:07.281Z"
 }
