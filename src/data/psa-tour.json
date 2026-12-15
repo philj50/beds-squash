@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T00:09:35.408Z",
+  "checkedAt": "2026-12-15T05:11:30.491Z",
   "events": [
     {
       "title": "The Bristol Open 2027",
@@ -40,6 +40,12 @@
   ],
   "videos": [
     {
+      "id": "vEGZeT8j4sk",
+      "title": "BANG! 🤯",
+      "published": "2026-12-14T11:26:06+00:00",
+      "url": "https://www.youtube.com/watch?v=vEGZeT8j4sk"
+    },
+    {
       "id": "VT0Sn6cx8FQ",
       "title": "Squash Shot of the Month - November & December 2026 💥",
       "published": "2026-12-12T17:00:17+00:00",
@@ -56,12 +62,6 @@
       "title": "A Real Back and Forth | Silicon Valley Open 2026 🇺🇸 #FGF",
       "published": "2026-12-11T12:00:04+00:00",
       "url": "https://www.youtube.com/watch?v=Mu_0_gM5GKQ"
-    },
-    {
-      "id": "9yYk_HlAZ-E",
-      "title": "“It’s PIN. POINT.” 🤯",
-      "published": "2026-12-11T11:45:35+00:00",
-      "url": "https://www.youtube.com/watch?v=9yYk_HlAZ-E"
     }
   ]
 }
