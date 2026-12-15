@@ -240,6 +240,12 @@
       "grade": "Ladies B Grade"
     },
     {
+      "name": "Karen Ford",
+      "club": "",
+      "seed": "",
+      "grade": "Ladies B Grade"
+    },
+    {
       "name": "Katharine Harley",
       "club": "",
       "seed": "",
@@ -307,6 +313,12 @@
     },
     {
       "name": "Danny Hall",
+      "club": "",
+      "seed": "",
+      "grade": "B Grade"
+    },
+    {
+      "name": "David Gibson",
       "club": "",
       "seed": "",
       "grade": "B Grade"
@@ -696,5 +708,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-13T22:31:07.281Z"
+  "syncedAt": "2026-12-15T03:07:06.120Z"
 }
