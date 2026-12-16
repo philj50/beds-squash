@@ -660,6 +660,12 @@
       "grade": "Over 55s"
     },
     {
+      "name": "Jools Cooper",
+      "club": "",
+      "seed": "",
+      "grade": "Over 55s"
+    },
+    {
       "name": "Lee Robinson",
       "club": "",
       "seed": "",
@@ -708,5 +714,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-16T02:46:09.440Z"
+  "syncedAt": "2026-12-16T17:45:13.514Z"
 }
