@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T05:11:30.491Z",
+  "checkedAt": "2026-12-16T03:44:39.775Z",
   "events": [
     {
       "title": "The Bristol Open 2027",
@@ -40,6 +40,18 @@
   ],
   "videos": [
     {
+      "id": "Lc-3VTwcXpo",
+      "title": "SENSATIONAL STUFF! 🤩",
+      "published": "2026-12-15T15:14:06+00:00",
+      "url": "https://www.youtube.com/watch?v=Lc-3VTwcXpo"
+    },
+    {
+      "id": "wTEArNiLsEQ",
+      "title": "FANTASTIC! 🤯",
+      "published": "2026-12-15T10:38:27+00:00",
+      "url": "https://www.youtube.com/watch?v=wTEArNiLsEQ"
+    },
+    {
       "id": "vEGZeT8j4sk",
       "title": "BANG! 🤯",
       "published": "2026-12-14T11:26:06+00:00",
@@ -50,18 +62,6 @@
       "title": "Squash Shot of the Month - November & December 2026 💥",
       "published": "2026-12-12T17:00:17+00:00",
       "url": "https://www.youtube.com/watch?v=VT0Sn6cx8FQ"
-    },
-    {
-      "id": "fFKv1QPTidc",
-      "title": "An UNREAL flick! 🤯",
-      "published": "2026-12-11T12:10:15+00:00",
-      "url": "https://www.youtube.com/watch?v=fFKv1QPTidc"
-    },
-    {
-      "id": "Mu_0_gM5GKQ",
-      "title": "A Real Back and Forth | Silicon Valley Open 2026 🇺🇸 #FGF",
-      "published": "2026-12-11T12:00:04+00:00",
-      "url": "https://www.youtube.com/watch?v=Mu_0_gM5GKQ"
     }
   ]
 }
