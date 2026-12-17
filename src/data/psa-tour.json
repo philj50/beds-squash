@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T18:57:11.066Z",
+  "checkedAt": "2026-12-17T15:06:08.472Z",
   "events": [
     {
       "title": "Haochi & Bristol Buccaneers Bristol Open 2027",
@@ -40,6 +40,12 @@
   ],
   "videos": [
     {
+      "id": "dUT1i8FIAzU",
+      "title": "PERFECTION! 🤩",
+      "published": "2026-12-17T11:42:45+00:00",
+      "url": "https://www.youtube.com/watch?v=dUT1i8FIAzU"
+    },
+    {
       "id": "Vr1pHFzQti4",
       "title": "How Rowan Elaraby beat Amina Orfi | The Squash Lens 🎙️",
       "published": "2026-12-16T17:00:11+00:00",
@@ -56,12 +62,6 @@
       "title": "SENSATIONAL STUFF! 🤩",
       "published": "2026-12-15T15:14:06+00:00",
       "url": "https://www.youtube.com/watch?v=Lc-3VTwcXpo"
-    },
-    {
-      "id": "wTEArNiLsEQ",
-      "title": "FANTASTIC! 🤯",
-      "published": "2026-12-15T10:38:27+00:00",
-      "url": "https://www.youtube.com/watch?v=wTEArNiLsEQ"
     }
   ]
 }
