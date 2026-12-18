@@ -54,6 +54,12 @@
       "grade": "A Grade"
     },
     {
+      "name": "Damian Pell",
+      "club": "",
+      "seed": "",
+      "grade": "A Grade"
+    },
+    {
       "name": "Daniel Evans",
       "club": "",
       "seed": "",
@@ -714,5 +720,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-17T22:38:56.488Z"
+  "syncedAt": "2026-12-18T13:35:10.683Z"
 }
