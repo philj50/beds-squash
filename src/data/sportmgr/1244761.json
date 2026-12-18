@@ -30,6 +30,12 @@
       "grade": "A Grade"
     },
     {
+      "name": "Ben Shakespeare",
+      "club": "",
+      "seed": "",
+      "grade": "A Grade"
+    },
+    {
       "name": "Benjamin Mann",
       "club": "",
       "seed": "",
@@ -720,5 +726,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-18T13:35:10.683Z"
+  "syncedAt": "2026-12-18T22:36:37.907Z"
 }
