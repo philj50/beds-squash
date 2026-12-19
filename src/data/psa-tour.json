@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T15:01:22.877Z",
+  "checkedAt": "2026-12-19T14:13:23.761Z",
   "events": [
     {
       "title": "Haochi & Bristol Buccaneers Bristol Open 2027",
@@ -40,6 +40,12 @@
   ],
   "videos": [
     {
+      "id": "PpwGXRibfgw",
+      "title": "Why is Egypt so Good at Squash?",
+      "published": "2026-12-18T15:30:00+00:00",
+      "url": "https://www.youtube.com/watch?v=PpwGXRibfgw"
+    },
+    {
       "id": "024BMldwu4k",
       "title": "A Tense 1st Game 😬 Hong Kong Open 2026 🇭🇰 #FGF",
       "published": "2026-12-18T12:00:23+00:00",
@@ -56,12 +62,6 @@
       "title": "How Rowan Elaraby beat Amina Orfi | The Squash Lens 🎙️",
       "published": "2026-12-16T17:00:11+00:00",
       "url": "https://www.youtube.com/watch?v=Vr1pHFzQti4"
-    },
-    {
-      "id": "k4syvawUV8M",
-      "title": "Oh that’s good 😮‍💨 Straight into the nick 🔥",
-      "published": "2026-12-16T14:11:31+00:00",
-      "url": "https://www.youtube.com/watch?v=k4syvawUV8M"
     }
   ]
 }
