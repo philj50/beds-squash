@@ -177,7 +177,7 @@ function parseFixtures(html) {
   return fixtures;
 }
 
-/** One point per game, plus five for the side that wins more rubbers. */
+/** One point per game, plus five for the side that wins more rubbers, less any penalty League Master has given. */
 function applyScorecard(fixture) {
   let homeGames = 0;
   let awayGames = 0;
@@ -203,8 +203,9 @@ function applyScorecard(fixture) {
   fixture.status = 'played';
   fixture.home_games = homeGames;
   fixture.away_games = awayGames;
-  fixture.home_points = homeGames + (decided && homeRubbers > awayRubbers ? 5 : 0);
-  fixture.away_points = awayGames + (decided && awayRubbers > homeRubbers ? 5 : 0);
+  const [homePenalty, awayPenalty] = fixture.penalty ?? [0, 0];
+  fixture.home_points = homeGames + (decided && homeRubbers > awayRubbers ? 5 : 0) + homePenalty;
+  fixture.away_points = awayGames + (decided && awayRubbers > homeRubbers ? 5 : 0) + awayPenalty;
 }
 
 /** Games from the score line. A walkover has no score line, so use the games League Master already counted. */
@@ -270,6 +271,12 @@ function parseMatch(html) {
   return rubbers;
 }
 
+/** The Penalty row under the rubbers: home then away, as zero or a negative number. */
+function parsePenalty(html) {
+  const row = html.match(/<th[^>]*>\s*Penalty:?\s*<\/th>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
+  return row ? [Number(decode(row[1])) || 0, Number(decode(row[2])) || 0] : [0, 0];
+}
+
 function parseNominations(html, teamsById) {
   // Blocks start with <th class="boxtopleft">Team name</th>, then rows of position + name.
   const out = [];
@@ -311,8 +318,11 @@ async function buildPayload(season) {
     for (const fx of fixtures) {
       if (fx.starts_at) allDates.push(fx.starts_at);
       if (fx.needsCard) {
-        fx.rubbers = parseMatch(await request(`/cgi-county/icounty.exe/showmatch?fixtureid=${fx.lm_id}&divid=${division.lmId}`));
+        const card = await request(`/cgi-county/icounty.exe/showmatch?fixtureid=${fx.lm_id}&divid=${division.lmId}`);
+        fx.rubbers = parseMatch(card);
+        fx.penalty = parsePenalty(card);
         applyScorecard(fx);
+        delete fx.penalty;
         for (const rubber of fx.rubbers) {
           delete rubber.home_games;
           delete rubber.away_games;
@@ -438,6 +448,22 @@ function assertScorecard() {
   applyScorecard(walkover);
   if (walkover.home_points !== 8 || walkover.away_points !== 17 || walkover.away_games !== 12) {
     throw new Error(`walkover points were ${walkover.home_points}-${walkover.away_points} from ${walkover.away_games} away games`);
+  }
+  const penaltyRow = '<tr><td></td><th align="left" class="boxleft">Penalty:</th><td align="center" class="boxmain">0</td><td align="center" class="boxmain redtext">-5</td><td></td></tr>';
+  const penalised = {
+    status: 'scheduled',
+    penalty: parsePenalty(penaltyRow),
+    rubbers: [
+      { score: '15/12 16/14 15/8', winner: 'home' },
+      { score: '16/14 5/15 13/15 12/15', winner: 'away' },
+      { score: '9/15 10/15 10/15', winner: 'away' },
+      { score: '10/15 15/11 15/13 15/9', winner: 'home' },
+      { score: '12/15 10/15 15/7 15/2 12/15', winner: 'away' },
+    ],
+  };
+  applyScorecard(penalised);
+  if (penalised.home_points !== 9 || penalised.away_points !== 10 || penalised.away_games !== 10) {
+    throw new Error(`penalty points were ${penalised.home_points}-${penalised.away_points} from ${penalised.away_games} away games`);
   }
 }
 
