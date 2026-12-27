@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T14:55:24.020Z",
+  "checkedAt": "2026-12-27T15:22:00.520Z",
   "events": [
     {
       "title": "Haochi & Bristol Buccaneers Bristol Open 2027",
@@ -40,6 +40,12 @@
   ],
   "videos": [
     {
+      "id": "NpYJOxKAljs",
+      "title": "WHAT. A. RALLY!",
+      "published": "2026-12-26T15:19:37+00:00",
+      "url": "https://www.youtube.com/watch?v=NpYJOxKAljs"
+    },
+    {
       "id": "n56IoOKYNoo",
       "title": "He made it look so easy 😅So good from Elias👏",
       "published": "2026-12-26T09:00:23+00:00",
@@ -56,12 +62,6 @@
       "title": "INCH. PERFECT!",
       "published": "2026-12-24T17:34:57+00:00",
       "url": "https://www.youtube.com/watch?v=tQMF7ThbRpo"
-    },
-    {
-      "id": "AOjE9GCo0XI",
-      "title": "Biggest Moment of the Year? | The Squash Lens 🎙️",
-      "published": "2026-12-24T17:00:14+00:00",
-      "url": "https://www.youtube.com/watch?v=AOjE9GCo0XI"
     }
   ]
 }
