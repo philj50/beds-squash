@@ -216,7 +216,19 @@ function loadEnv() {
   }
 }
 
+/** League Master limits how fast it can be read. Leave this long between the start of one request and the next. */
+const REQUEST_GAP_MS = 3000;
+let nextRequestAt = 0;
+
+async function waitTurn() {
+  const now = Date.now();
+  const at = Math.max(now, nextRequestAt);
+  nextRequestAt = at + REQUEST_GAP_MS;
+  if (at > now) await new Promise((r) => setTimeout(r, at - now));
+}
+
 async function request(urlPath) {
+  await waitTurn();
   const response = await fetch(BASE + urlPath, {
     headers: { 'user-agent': 'BedsSquashSync/1.0 (county website; public league data)' },
     signal: AbortSignal.timeout(25000),

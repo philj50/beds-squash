@@ -61,7 +61,19 @@ function storeCookies(res) {
   }
 }
 
+/** League Master limits how fast it can be read. Leave this long between the start of one request and the next. */
+const REQUEST_GAP_MS = 3000;
+let nextRequestAt = 0;
+
+async function waitTurn() {
+  const now = Date.now();
+  const at = Math.max(now, nextRequestAt);
+  nextRequestAt = at + REQUEST_GAP_MS;
+  if (at > now) await new Promise((r) => setTimeout(r, at - now));
+}
+
 async function request(urlPath, { method = 'GET', body } = {}) {
+  await waitTurn();
   const res = await fetch(BASE + urlPath, {
     method,
     redirect: 'manual',
@@ -80,8 +92,6 @@ async function request(urlPath, { method = 'GET', body } = {}) {
   if (!res.ok) throw new Error(`${method} ${urlPath} -> ${res.status}`);
   return res.text();
 }
-
-const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function parseSeasons(html) {
   return [...html.matchAll(/<option[^>]*value="(\d+)"[^>]*>\s*([^<]+)/gi)].map((m) => ({
@@ -327,7 +337,6 @@ async function buildPayload(season) {
           delete rubber.home_games;
           delete rubber.away_games;
         }
-        await pause(40);
       }
       delete fx.needsCard;
     }
@@ -341,7 +350,6 @@ async function buildPayload(season) {
       for (const nom of parseNominations(html, teamsById)) {
         if (nom.players.length) payload.nominations.push({ ...nom, period });
       }
-      await pause(40);
     }
   }
   console.error(`${season.name}: ${payload.nominations.length} nomination lists with players`);
@@ -567,7 +575,6 @@ async function refreshContacts() {
       });
       clubCount += 1;
     }
-    await pause(40);
   }
   for (const team of teams ?? []) {
     if (!team.leaguemaster_team_id) continue;
@@ -591,7 +598,6 @@ async function refreshContacts() {
       }
       captainCount += 1;
     }
-    await pause(40);
   }
   console.error(`League Master contacts: ${clubCount} clubs, ${captainCount} captains updated`);
 }
@@ -690,7 +696,6 @@ async function refreshPlayerDetails(seasonId) {
         updated += 1;
       }
     }
-    await pause(40);
   }
   console.error(`League Master players: ${seen} read, ${updated} squad rows updated`);
 }
