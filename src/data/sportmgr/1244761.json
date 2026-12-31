@@ -1,12 +1,7 @@
 {
   "id": 1244761,
   "title": "Bedfordshire County Closed 2027",
-  "dates": [
-    "2027-01-07",
-    "2027-01-08",
-    "2027-01-09",
-    "2027-01-10"
-  ],
+  "dates": [],
   "grades": [
     "A Grade",
     "Ladies A Grade",
@@ -200,79 +195,79 @@
     {
       "name": "Ashleigh Kemp",
       "club": "",
-      "seed": "",
-      "grade": "Ladies A Grade"
-    },
-    {
-      "name": "Emily Maclean",
-      "club": "",
-      "seed": "",
-      "grade": "Ladies A Grade"
-    },
-    {
-      "name": "Jolanta Hawryluk",
-      "club": "",
-      "seed": "",
+      "seed": "1",
       "grade": "Ladies A Grade"
     },
     {
       "name": "Rachael Hamp",
       "club": "",
-      "seed": "",
+      "seed": "2",
       "grade": "Ladies A Grade"
     },
     {
       "name": "Sophie Cable",
       "club": "",
-      "seed": "",
+      "seed": "3",
       "grade": "Ladies A Grade"
     },
     {
-      "name": "Dele Vincent",
+      "name": "Emily Maclean",
       "club": "",
-      "seed": "",
-      "grade": "Ladies B Grade"
+      "seed": "4",
+      "grade": "Ladies A Grade"
     },
     {
-      "name": "Flo Smith",
+      "name": "Jolanta Hawryluk",
       "club": "",
-      "seed": "",
-      "grade": "Ladies B Grade"
-    },
-    {
-      "name": "Izzy Smith",
-      "club": "",
-      "seed": "",
-      "grade": "Ladies B Grade"
-    },
-    {
-      "name": "Karen Ford",
-      "club": "",
-      "seed": "",
-      "grade": "Ladies B Grade"
-    },
-    {
-      "name": "Katharine Harley",
-      "club": "",
-      "seed": "",
-      "grade": "Ladies B Grade"
+      "seed": "5",
+      "grade": "Ladies A Grade"
     },
     {
       "name": "Laura Bradley",
       "club": "",
-      "seed": "",
+      "seed": "1",
       "grade": "Ladies B Grade"
     },
     {
       "name": "Lindsey Ransley",
       "club": "",
-      "seed": "",
+      "seed": "2",
+      "grade": "Ladies B Grade"
+    },
+    {
+      "name": "Dele Vincent",
+      "club": "",
+      "seed": "3",
+      "grade": "Ladies B Grade"
+    },
+    {
+      "name": "Izzy Smith",
+      "club": "",
+      "seed": "4",
+      "grade": "Ladies B Grade"
+    },
+    {
+      "name": "Flo Smith",
+      "club": "",
+      "seed": "5",
       "grade": "Ladies B Grade"
     },
     {
       "name": "Sophie Horsfall",
       "club": "",
-      "seed": "",
+      "seed": "6",
+      "grade": "Ladies B Grade"
+    },
+    {
+      "name": "Karen Ford",
+      "club": "",
+      "seed": "7",
+      "grade": "Ladies B Grade"
+    },
+    {
+      "name": "Katharine Harley",
+      "club": "",
+      "seed": "8",
       "grade": "Ladies B Grade"
     },
     {
@@ -480,79 +475,79 @@
       "grade": "C Grade"
     },
     {
-      "name": "Barry Ephgrave",
+      "name": "Andrew Shirley",
       "club": "",
       "seed": "4",
       "grade": "C Grade"
     },
     {
-      "name": "Andrew Shirley",
+      "name": "Ben Robinson",
       "club": "",
       "seed": "5",
       "grade": "C Grade"
     },
     {
-      "name": "Ben Robinson",
+      "name": "James Neal",
       "club": "",
       "seed": "6",
       "grade": "C Grade"
     },
     {
-      "name": "James Neal",
+      "name": "Aidan Payne",
       "club": "",
       "seed": "7",
       "grade": "C Grade"
     },
     {
-      "name": "Aidan Payne",
+      "name": "Yomi Obisesan",
       "club": "",
       "seed": "8",
       "grade": "C Grade"
     },
     {
-      "name": "Yomi Obisesan",
+      "name": "Alex Duncan",
       "club": "",
       "seed": "9",
       "grade": "C Grade"
     },
     {
-      "name": "Alex Duncan",
+      "name": "Andrew McCulloch",
       "club": "",
       "seed": "10",
       "grade": "C Grade"
     },
     {
-      "name": "Andrew McCulloch",
+      "name": "Paul Kyndt",
       "club": "",
       "seed": "11",
       "grade": "C Grade"
     },
     {
-      "name": "Paul Kyndt",
+      "name": "Jonathan Kefford",
       "club": "",
       "seed": "12",
       "grade": "C Grade"
     },
     {
-      "name": "Jonathan Kefford",
+      "name": "Aden Chiesa",
       "club": "",
       "seed": "13",
       "grade": "C Grade"
     },
     {
-      "name": "Aden Chiesa",
+      "name": "Joe Wille",
       "club": "",
       "seed": "14",
       "grade": "C Grade"
     },
     {
-      "name": "Joe Wille",
+      "name": "Erhan Fuchedzhiev",
       "club": "",
       "seed": "15",
       "grade": "C Grade"
     },
     {
-      "name": "Erhan Fuchedzhiev",
+      "name": "richard Dell",
       "club": "",
       "seed": "16",
       "grade": "C Grade"
@@ -560,67 +555,61 @@
     {
       "name": "Aayush Regmi",
       "club": "",
-      "seed": "17/27",
+      "seed": "17/26",
       "grade": "C Grade"
     },
     {
       "name": "Duncan Welch",
       "club": "",
-      "seed": "17/27",
+      "seed": "17/26",
       "grade": "C Grade"
     },
     {
       "name": "Hasan Anwar",
       "club": "",
-      "seed": "17/27",
+      "seed": "17/26",
       "grade": "C Grade"
     },
     {
       "name": "Ian Frost",
       "club": "",
-      "seed": "17/27",
+      "seed": "17/26",
       "grade": "C Grade"
     },
     {
       "name": "James Harley",
       "club": "",
-      "seed": "17/27",
+      "seed": "17/26",
       "grade": "C Grade"
     },
     {
       "name": "Karl Culver",
       "club": "",
-      "seed": "17/27",
+      "seed": "17/26",
       "grade": "C Grade"
     },
     {
       "name": "Milan Gandhi",
       "club": "",
-      "seed": "17/27",
+      "seed": "17/26",
       "grade": "C Grade"
     },
     {
       "name": "Nick Spenceley",
       "club": "",
-      "seed": "17/27",
-      "grade": "C Grade"
-    },
-    {
-      "name": "richard Dell",
-      "club": "",
-      "seed": "17/27",
+      "seed": "17/26",
       "grade": "C Grade"
     },
     {
       "name": "Rohan Regmi",
       "club": "",
-      "seed": "17/27",
+      "seed": "17/26",
       "grade": "C Grade"
     },
     {
       "name": "Rohan Ubhi",
       "club": "",
-      "seed": "17/27",
+      "seed": "17/26",
       "grade": "C Grade"
     },
     {
@@ -714,5 +703,5 @@
       "grade": "Over 55s"
     }
   ],
-  "syncedAt": "2026-12-31T15:01:55.835Z"
+  "syncedAt": "2026-12-31T23:57:53.385Z"
 }
