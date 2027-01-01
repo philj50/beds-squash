@@ -546,6 +546,15 @@ const draw = drawReady ? renderDraw(data, drawGrade) : '';
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .order-root :global(.due) {
+    color: var(--text-muted);
+    font-size: 0.66rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .order-root :global(.also) {
     display: flex;
     flex-wrap: wrap;

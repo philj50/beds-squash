@@ -187,6 +187,12 @@ function offCourt(match: TournamentMatch) {
   return match.court === 'Unassigned' || match.start === '00:00' || match.start === '';
 }
 
+/** When and where a match is due, as "Thu 7 Jan, 17:00 · Court 1". Empty once it has a result or if it has no slot. */
+function dueLabel(match: TournamentMatch) {
+  if (match.score || !match.date || offCourt(match)) return '';
+  return `${dayShort(match.date)}, ${match.start}${match.court ? ` · ${match.court}` : ''}`;
+}
+
 function minutes(clock: string) {
   const [hour, minute] = clock.split(':').map(Number);
   return hour * 60 + minute;
@@ -331,6 +337,7 @@ type DrawCell = {
   seedAway: string;
   winner: string | null;
   score: string;
+  due: string;
   round: string;
   onPath: boolean;
   bye: boolean;
@@ -348,6 +355,7 @@ function cellFrom(tie: DrawTie, seeds: Map<string, string>, finalist: string): D
     seedAway: seeds.get(tie.match.away) ?? '',
     winner: call.winner,
     score: call.score,
+    due: dueLabel(tie.match),
     round: roundLabel(tie.match.round),
     onPath: call.winner === finalist,
     bye: false,
@@ -357,7 +365,7 @@ function cellFrom(tie: DrawTie, seeds: Map<string, string>, finalist: string): D
 function nodeFrom(tie: DrawTie | null, byeName: string, seeds: Map<string, string>, finalist: string): DrawNode {
   if (!tie) {
     return {
-      cell: { home: byeName, away: '', seedHome: seeds.get(byeName) ?? '', seedAway: '', winner: byeName, score: '', round: '', onPath: byeName === finalist, bye: true },
+      cell: { home: byeName, away: '', seedHome: seeds.get(byeName) ?? '', seedAway: '', winner: byeName, score: '', due: '', round: '', onPath: byeName === finalist, bye: true },
       span: 1,
       children: null,
     };
@@ -387,7 +395,7 @@ function cellBody(cell: DrawCell) {
     if (undecided(name)) return '<span class="line is-tbc"><span class="who">To be decided</span></span>';
     return `<a class="line${winner ? ' is-winner' : ''}" href="${playerHref(name)}">${seed ? `<span class="seed">${esc(seed)}</span>` : ''}<span class="who">${esc(name)}</span></a>`;
   };
-  const score = cell.score ? `<span class="pts" title="${esc(cell.score)}">${esc(cell.score)}</span>` : '';
+  const score = cell.score ? `<span class="pts" title="${esc(cell.score)}">${esc(cell.score)}</span>` : cell.due ? `<span class="due">${esc(cell.due)}</span>` : '';
   return `${row(cell.home, cell.seedHome, cell.winner === cell.home)}${row(cell.away, cell.seedAway, cell.winner === cell.away)}${score}`;
 }
 
@@ -432,7 +440,7 @@ function sheetHtml(boxes: DrawBox[]) {
 
 function blankDraw() {
   const empty = (top: number, span: number, depth: number, key: number, parent: number | null): DrawBox => ({
-    cell: { home: '', away: '', seedHome: '', seedAway: '', winner: null, score: '', round: depth === 0 ? 'Round 1' : 'Final', onPath: false, bye: false },
+    cell: { home: '', away: '', seedHome: '', seedAway: '', winner: null, score: '', due: '', round: depth === 0 ? 'Round 1' : 'Final', onPath: false, bye: false },
     top,
     span,
     depth,
@@ -482,7 +490,7 @@ export function renderDraw(data: TournamentData, grade: string) {
   };
   const champion = call.winner
     ? `<div class="champion"><span class="eyebrow">Champion</span><strong>${linkedName(call.winner)}</strong><p>beat ${linkedName(call.loser ?? '')} <span>${esc(call.score)}</span></p></div>`
-    : `<div class="champion champion--open"><span class="eyebrow">Final</span><strong>${pairing(final)}</strong></div>`;
+    : `<div class="champion champion--open"><span class="eyebrow">Final</span><strong>${pairing(final)}</strong>${dueLabel(final) ? `<p>${esc(dueLabel(final))}</p>` : ''}</div>`;
   const side = (label: string, player: string, feed: DrawTie | null) =>
     `<section class="side"><h3><span>${label}</span>${undecided(player) ? '' : `<strong>${linkedName(player)}</strong>`}</h3>${sideSheet(feed, player)}</section>`;
   const orphans = matches.filter((match) => !used.has(match.id));
