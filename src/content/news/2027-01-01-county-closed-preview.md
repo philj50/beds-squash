@@ -2,8 +2,8 @@
 title: Adeyi goes for five in a row at the County Closed
 date: 2027-01-01T18:00:00
 summary: The draw is out for the Bedfordshire County Closed, with 115 players in six grades at Club Towers from Thursday 7 to Sunday 10 January.
-image: /uploads/news/league-boast.jpg
-imageAlt: An illustration of a player in orange lunging low to reach the ball near the front corner, as an opponent in navy looks on.
+image: /uploads/news/county-closed-2026-final.jpg
+imageAlt: Steven Davies, in a teal shirt, plays a shot near the side wall as Gbenga Adeyi, in black, watches from mid-court at Club Towers.
 category: tournaments
 featured: true
 ---
@@ -49,3 +49,5 @@ Sunday's finals are due to start at these times:
 Finals day will be live-streamed courtesy of EpicTech Media. Times can change, so check the [order of play](/events/2027-01-beds-closed/) before you travel.
 
 Thank you to our main sponsor, [The Dental Centre Bedford](https://www.dentalcentrebedford.co.uk/), and to [all the sponsors](/news/2026-10-10-beds-closed-sponsors/) supporting this year's event.
+
+*Pictured: Steven Davies (left) and Gbenga Adeyi in the 2026 A Grade final.*
