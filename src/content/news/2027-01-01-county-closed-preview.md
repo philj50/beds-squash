@@ -2,8 +2,8 @@
 title: Adeyi goes for five in a row at the County Closed
 date: 2027-01-01T18:00:00
 summary: The draw is out for the Bedfordshire County Closed, with 115 players in six grades at Club Towers from Thursday 7 to Sunday 10 January.
-image: /uploads/news/county-closed-2026.jpg
-imageAlt: Two players shake hands beside a trophy, with a crowd watching an indoor squash final.
+image: /uploads/news/league-boast.jpg
+imageAlt: An illustration of a player in orange lunging low to reach the ball near the front corner, as an opponent in navy looks on.
 category: tournaments
 featured: true
 ---
