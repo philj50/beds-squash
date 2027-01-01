@@ -374,7 +374,7 @@ test('a new draw keeps every match in its place before the players are known', (
   for (const name of ['Ann', 'Bob', 'Cat']) expect(top).toContain(name);
   for (const name of ['Dan', 'Eve', 'Fay', 'Gus']) expect(bottom).toContain(name);
   const board = renderBoard(data, { day: '2027-01-07', grade: 'all', today: '', nowMinutes: null });
-  expect(board).toContain('Players to be decided');
+  expect(board).toContain('Players TBD');
   expect(board).not.toContain('#-"');
 });
 
@@ -382,7 +382,7 @@ test('the draw shows when a match is due until its result is in', () => {
   const due = /<span class="due">Thu,? 7 Jan, 18:00 · Court 1<\/span>/g;
   const open = renderDraw(tournament([[1, 'R1', 'Ann', 'Bob'], [2, 'R1', 'Cat', 'Dan'], [3, 'R2', '-', '-']]), 'A Grade');
   expect(open.match(due)).toHaveLength(2);
-  expect(open).toMatch(/Players to be decided<\/span><\/strong><p>Thu,? 7 Jan, 18:00 · Court 1<\/p>/);
+  expect(open).toMatch(/Players TBD<\/span><\/strong><p>Thu,? 7 Jan, 18:00 · Court 1<\/p>/);
   const played = renderDraw(tournament([[1, 'R1', 'Ann', 'Bob', '11-1,11-2,11-3'], [2, 'R1', 'Cat', 'Dan'], [3, 'R2', 'Ann', '-']]), 'A Grade');
   expect(played.match(due)).toHaveLength(1);
   expect(played).toContain('11-1, 11-2, 11-3</span>');

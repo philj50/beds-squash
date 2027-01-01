@@ -58,7 +58,7 @@ export function undecided(name: string) {
 
 function linkedName(name: string) {
   if (!name) return '';
-  if (undecided(name)) return '<span class="tbc">To be decided</span>';
+  if (undecided(name)) return '<span class="tbc">TBD</span>';
   return `<a class="player-link" href="${playerHref(name)}">${esc(name)}</a>`;
 }
 
@@ -167,7 +167,7 @@ export function matchCall(match: TournamentMatch): MatchCall {
 }
 
 function pairing(match: TournamentMatch) {
-  if (undecided(match.home) && undecided(match.away)) return '<span class="tbc">Players to be decided</span>';
+  if (undecided(match.home) && undecided(match.away)) return '<span class="tbc">Players TBD</span>';
   return `${linkedName(match.home)} <span class="v">v</span> ${linkedName(match.away)}`;
 }
 
@@ -392,7 +392,7 @@ function cellBody(cell: DrawCell) {
   if (!cell.home && !cell.away) return '<span class="line"></span><span class="line"></span>';
   const row = (name: string, seed: string, winner: boolean) => {
     if (!name) return '<span class="line is-bye"><span class="who">Bye</span></span>';
-    if (undecided(name)) return '<span class="line is-tbc"><span class="who">To be decided</span></span>';
+    if (undecided(name)) return '<span class="line is-tbc"><span class="who">TBD</span></span>';
     return `<a class="line${winner ? ' is-winner' : ''}" href="${playerHref(name)}">${seed ? `<span class="seed">${esc(seed)}</span>` : ''}<span class="who">${esc(name)}</span></a>`;
   };
   const score = cell.score ? `<span class="pts" title="${esc(cell.score)}">${esc(cell.score)}</span>` : cell.due ? `<span class="due">${esc(cell.due)}</span>` : '';

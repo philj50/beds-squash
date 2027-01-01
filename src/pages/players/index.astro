@@ -72,7 +72,7 @@ const loginHref = url('/login/');
         const away = same(match.away, name);
         if (!home && !away) continue;
         const opponent = home ? match.away : match.home;
-        const against = undecided(opponent) ? 'Opponent to be decided' : `<a href="${profileHref(opponent)}">${esc(opponent)}</a>`;
+        const against = undecided(opponent) ? 'Opponent TBD' : `<a href="${profileHref(opponent)}">${esc(opponent)}</a>`;
         const score = match.score ? ` · ${match.score}` : '';
         rows.push({
           title: data.title,
