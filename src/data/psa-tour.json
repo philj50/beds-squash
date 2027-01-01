@@ -1,6 +1,15 @@
 {
-  "checkedAt": "2026-12-30T16:07:18.642Z",
+  "checkedAt": "2027-01-01T16:43:28.221Z",
   "events": [
+    {
+      "title": "British Junior Open 2027",
+      "start": "2027-01-02",
+      "end": "2027-01-06",
+      "venue": "Birmingham",
+      "level": "",
+      "prize": "",
+      "url": "https://www.psasquashtour.com/tournament/british-junior-open-2027/"
+    },
     {
       "title": "Haochi & Bristol Buccaneers Bristol Open 2027",
       "start": "2027-02-10",
@@ -40,6 +49,18 @@
   ],
   "videos": [
     {
+      "id": "IN7a4kTL3Y0",
+      "title": "Rolling Back the Years | U.S. Open 2026 🇺🇸 #FGF",
+      "published": "2027-01-01T12:00:03+00:00",
+      "url": "https://www.youtube.com/watch?v=IN7a4kTL3Y0"
+    },
+    {
+      "id": "ZFN9F9CoX5Y",
+      "title": "Squash Shots of the Year 2026 💥",
+      "published": "2026-12-31T17:00:00+00:00",
+      "url": "https://www.youtube.com/watch?v=ZFN9F9CoX5Y"
+    },
+    {
       "id": "GLjzOlKukuw",
       "title": "2026 has had it ALL! but now it’s time to pick your 2026 Shot of the Year 🔥🗳️",
       "published": "2026-12-30T12:00:07+00:00",
@@ -50,18 +71,6 @@
       "title": "What a response from Marina Stefanoni 🔥Unreal squash from the World No.10 😮‍💨",
       "published": "2026-12-30T11:00:21+00:00",
       "url": "https://www.youtube.com/watch?v=I7Wu4RiOjkk"
-    },
-    {
-      "id": "5dmnXKa48R8",
-      "title": "This RALLY! 🔥Are these two the best entertainers on tour⁉️",
-      "published": "2026-12-29T10:00:38+00:00",
-      "url": "https://www.youtube.com/watch?v=5dmnXKa48R8"
-    },
-    {
-      "id": "NpYJOxKAljs",
-      "title": "WHAT. A. RALLY!",
-      "published": "2026-12-26T15:19:37+00:00",
-      "url": "https://www.youtube.com/watch?v=NpYJOxKAljs"
     }
   ]
 }
