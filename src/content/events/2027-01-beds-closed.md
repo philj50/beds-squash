@@ -8,11 +8,8 @@ club: club-towers
 source: county
 category: tournament
 sportmgr: 1244761
-entryUrl: https://sportmgr.co.uk/My/Tournament/Enter/1244761
 link: https://sportmgr.co.uk/t/1244761/info
 ---
-
-**ENTRIES NOW OPEN!**
 
 Entry Fee - £22  
 Entry Deadline Monday 14th December 2026  
