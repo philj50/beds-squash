@@ -28,6 +28,10 @@ const clubs = [
 
 test.describe('Public pages', () => {
   test('home shows the news, the next event, and the main links', async ({ page }) => {
+    // An admin can change the front page at any time, so this test makes its own choice.
+    await page.route('**/rest/v1/rpc/news_front_page*', (route) =>
+      route.fulfill({ json: [{ slug: '2026-10-10-beds-closed-sponsors', on_front: true }], headers: { 'access-control-allow-origin': '*' } }),
+    );
     await open(page);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Squash in Bedfordshire');
     await expect(page.locator('.news-card--large').getByRole('link', { name: 'Confirmed sponsors for the Beds County Closed' })).toBeVisible();
@@ -357,7 +361,13 @@ test('a new draw keeps every match in its place before the players are known', (
     [6, 'R2', '-', '-'],
     [7, 'R3', '-', '-'],
   ]);
+  data.entries = [
+    { grade: 'A Grade', name: 'Ann', seed: '1', club: '' },
+    { grade: 'A Grade', name: 'Bob', seed: '5/7', club: '' },
+  ];
   const html = renderDraw(data, 'A Grade');
+  expect(html).toContain('<span class="seed">1</span><span class="who">Ann</span>');
+  expect(html).toContain('<span class="seed">5/7</span><span class="who">Bob</span>');
   expect(html).not.toContain('Also played');
   expect(html).not.toContain('#-"');
   const [top, bottom] = html.split('Bottom half');

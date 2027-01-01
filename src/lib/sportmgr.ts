@@ -318,7 +318,7 @@ function drawSeeds(entries: TournamentEntry[], grade: string) {
   return seeds;
 }
 
-const CELL_W = 172;
+const CELL_W = 184;
 const CELL_H = 54;
 const COL_GAP = 36;
 const UNIT = 64;
@@ -385,8 +385,7 @@ function cellBody(cell: DrawCell) {
   const row = (name: string, seed: string, winner: boolean) => {
     if (!name) return '<span class="line is-bye"><span class="who">Bye</span></span>';
     if (undecided(name)) return '<span class="line is-tbc"><span class="who">To be decided</span></span>';
-    const shown = /^\d+$/.test(seed) ? seed : '';
-    return `<a class="line${winner ? ' is-winner' : ''}" href="${playerHref(name)}">${shown ? `<span class="seed">${esc(shown)}</span>` : ''}<span class="who">${esc(name)}</span></a>`;
+    return `<a class="line${winner ? ' is-winner' : ''}" href="${playerHref(name)}">${seed ? `<span class="seed">${esc(seed)}</span>` : ''}<span class="who">${esc(name)}</span></a>`;
   };
   const score = cell.score ? `<span class="pts" title="${esc(cell.score)}">${esc(cell.score)}</span>` : '';
   return `${row(cell.home, cell.seedHome, cell.winner === cell.home)}${row(cell.away, cell.seedAway, cell.winner === cell.away)}${score}`;
