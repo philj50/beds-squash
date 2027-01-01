@@ -29,7 +29,7 @@ const loginHref = url('/login/');
 
 <script>
   import { createClient } from '@supabase/supabase-js';
-  import type { TournamentData } from '@/lib/sportmgr';
+  import { undecided, type TournamentData } from '@/lib/sportmgr';
 
   const root = document.getElementById('player-app');
   if (!root) throw new Error('player app missing');
@@ -72,11 +72,12 @@ const loginHref = url('/login/');
         const away = same(match.away, name);
         if (!home && !away) continue;
         const opponent = home ? match.away : match.home;
+        const against = undecided(opponent) ? 'Opponent to be decided' : `<a href="${profileHref(opponent)}">${esc(opponent)}</a>`;
         const score = match.score ? ` · ${match.score}` : '';
         rows.push({
           title: data.title,
           when: match.date,
-          line: `${match.grade}${match.round ? ` · ${match.round}` : ''} · <a href="${profileHref(opponent)}">${esc(opponent)}</a>${esc(score)}`,
+          line: `${match.grade}${match.round ? ` · ${match.round}` : ''} · ${against}${esc(score)}`,
         });
       }
     }

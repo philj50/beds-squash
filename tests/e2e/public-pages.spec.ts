@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { renderBoard, renderDraw, type TournamentData } from '../../src/lib/sportmgr';
 
 test.beforeEach(async ({ context, baseURL }) => {
   await context.addCookies([{ name: 'beds_cookies', value: 'essential', url: baseURL! }]);
@@ -330,4 +331,46 @@ test.describe('Public pages', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'News' })).toBeVisible();
     await expect(page.locator('[data-menu-toggle]')).toHaveAttribute('aria-expanded', 'false');
   });
+});
+
+function tournament(matches: [number, string, string, string, string?][]): TournamentData {
+  return {
+    id: 1,
+    title: 'Test',
+    dates: ['2027-01-07'],
+    grades: ['A Grade'],
+    entries: [],
+    syncedAt: '',
+    matches: matches.map(([id, round, home, away, score = '']) => ({
+      id, round, home, away, score, date: '2027-01-07', start: '18:00', end: '18:30', court: 'Court 1', grade: 'A Grade',
+    })),
+  };
+}
+
+test('a new draw keeps every match in its place before the players are known', () => {
+  // Match 1 is Ann's bye, so Sport Manager leaves it out.
+  const data = tournament([
+    [2, 'R1', 'Bob', 'Cat'],
+    [3, 'R1', 'Dan', 'Eve'],
+    [4, 'R1', 'Fay', 'Gus'],
+    [5, 'R2', 'Ann', '-'],
+    [6, 'R2', '-', '-'],
+    [7, 'R3', '-', '-'],
+  ]);
+  const html = renderDraw(data, 'A Grade');
+  expect(html).not.toContain('Also played');
+  expect(html).not.toContain('#-"');
+  const [top, bottom] = html.split('Bottom half');
+  for (const name of ['Ann', 'Bob', 'Cat']) expect(top).toContain(name);
+  for (const name of ['Dan', 'Eve', 'Fay', 'Gus']) expect(bottom).toContain(name);
+  const board = renderBoard(data, { day: '2027-01-07', grade: 'all', today: '', nowMinutes: null });
+  expect(board).toContain('Players to be decided');
+  expect(board).not.toContain('#-"');
+});
+
+test('a grade where everyone plays everyone is shown as a round robin', () => {
+  const html = renderDraw(tournament([[1, 'R1', 'Ann', 'Bob'], [5, 'R2', 'Bob', 'Cat'], [9, 'R3', 'Ann', 'Cat']]), 'A Grade');
+  expect(html).toContain('Round robin');
+  expect(html).not.toContain('Top half');
+  expect(html.match(/class="cell"/g)).toHaveLength(3);
 });

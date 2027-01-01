@@ -528,6 +528,15 @@ const draw = drawReady ? renderDraw(data, drawGrade) : '';
     color: var(--text-muted);
     font-style: italic;
   }
+  .order-root :global(.line.is-tbc),
+  .order-root :global(.match__players .tbc),
+  .order-root :global(.court-card .tbc) {
+    color: var(--text-muted);
+  }
+  .order-root :global(.round-robin) {
+    margin: 0 0 0.65rem;
+    color: var(--text-muted);
+  }
   .order-root :global(.pts) {
     color: var(--text-muted);
     font-size: 0.62rem;

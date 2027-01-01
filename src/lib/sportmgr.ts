@@ -51,8 +51,14 @@ function playerHref(name: string) {
   return `${base}/players/#${encodeURIComponent(name)}`;
 }
 
+/** Sport Manager puts a dash where a player is not known yet. */
+export function undecided(name: string) {
+  return /^[-–—\s]*$/.test(name);
+}
+
 function linkedName(name: string) {
   if (!name) return '';
+  if (undecided(name)) return '<span class="tbc">To be decided</span>';
   return `<a class="player-link" href="${playerHref(name)}">${esc(name)}</a>`;
 }
 
@@ -160,10 +166,15 @@ export function matchCall(match: TournamentMatch): MatchCall {
   };
 }
 
+function pairing(match: TournamentMatch) {
+  if (undecided(match.home) && undecided(match.away)) return '<span class="tbc">Players to be decided</span>';
+  return `${linkedName(match.home)} <span class="v">v</span> ${linkedName(match.away)}`;
+}
+
 /** The score is stored from the first player's side. The line is rewritten from the winner's side. */
 export function describeMatch(match: TournamentMatch) {
   const call = matchCall(match);
-  const pending = `${linkedName(match.home)} <span class="v">v</span> ${linkedName(match.away)}`;
+  const pending = pairing(match);
   if (!call.winner) return { players: pending, score: esc(call.score), pending: call.pending };
   return {
     players: `<span class="winner">${linkedName(call.winner)}</span> beat ${linkedName(call.loser ?? '')}`,
@@ -230,10 +241,65 @@ function roundNumber(round: string) {
 
 type DrawTie = { match: TournamentMatch; homeFeed: DrawTie | null; awayFeed: DrawTie | null };
 
+/**
+ * Sport Manager numbers a knockout draw in order, round by round up to the final, and keeps a number for each bye.
+ * So a match's number gives its place in the draw, even before the players are known.
+ * Returns null when the numbers do not fit, as in a grade played in groups.
+ */
+function tieByNumber(final: TournamentMatch, matches: TournamentMatch[], used: Set<number>): DrawTie | null {
+  const rounds = roundNumber(final.round);
+  if (!rounds || matches.some((match) => match !== final && roundNumber(match.round) >= rounds)) return null;
+  const firstId = (round: number) => final.id - (2 ** (rounds - round + 1) - 2);
+  const byId = new Map(matches.map((match) => [match.id, match]));
+  /** The match in this place. If it is missing, as an unplayed walkover can be, the player's match in the round before. */
+  const fedBy = (round: number, place: number, player: string): TournamentMatch | undefined => {
+    if (round < 1) return undefined;
+    const found = byId.get(firstId(round) + place);
+    if (found || undecided(player)) return found;
+    return [2 * place, 2 * place + 1]
+      .map((before) => fedBy(round - 1, before, player))
+      .find((match) => match && (match.home === player || match.away === player));
+  };
+  const feeds = (match: TournamentMatch) => {
+    const round = roundNumber(match.round);
+    const first = 2 * (match.id - firstId(round));
+    return [fedBy(round - 1, first, match.home), fedBy(round - 1, first + 1, match.away)];
+  };
+  let agree = 0;
+  let clash = 0;
+  for (const match of matches) {
+    const round = roundNumber(match.round);
+    const place = match.id - firstId(round);
+    if (!round || place < 0 || place >= 2 ** (rounds - round)) return null;
+    const [home, away] = feeds(match);
+    for (const [player, feed] of [[match.home, home], [match.away, away]] as const) {
+      if (!feed || undecided(player)) continue;
+      if (feed.home === player || feed.away === player) agree += 1;
+      else clash += 1;
+    }
+  }
+  if (clash > agree) return null;
+  const build = (match: TournamentMatch): DrawTie => {
+    used.add(match.id);
+    const [home, away] = feeds(match);
+    return { match, homeFeed: home ? build(home) : null, awayFeed: away ? build(away) : null };
+  };
+  return build(final);
+}
+
+/** Everyone in the grade plays everyone else once. */
+function isRoundRobin(matches: TournamentMatch[]) {
+  const players = new Set(matches.flatMap((match) => [match.home, match.away]));
+  if (players.size < 3 || [...players].some(undecided)) return false;
+  const pairs = new Set(matches.map((match) => [match.home, match.away].sort().join('|')));
+  return pairs.size === matches.length && matches.length === (players.size * (players.size - 1)) / 2;
+}
+
 function buildTie(match: TournamentMatch, matches: TournamentMatch[], used: Set<number>): DrawTie {
   used.add(match.id);
   const before = roundNumber(match.round);
   const feed = (player: string) => {
+    if (undecided(player)) return null;
     const earlier = matches
       .filter((item) => !used.has(item.id) && roundNumber(item.round) < before && (item.home === player || item.away === player))
       .sort((a, b) => roundNumber(b.round) - roundNumber(a.round) || a.id - b.id);
@@ -318,6 +384,7 @@ function cellBody(cell: DrawCell) {
   if (!cell.home && !cell.away) return '<span class="line"></span><span class="line"></span>';
   const row = (name: string, seed: string, winner: boolean) => {
     if (!name) return '<span class="line is-bye"><span class="who">Bye</span></span>';
+    if (undecided(name)) return '<span class="line is-tbc"><span class="who">To be decided</span></span>';
     const shown = /^\d+$/.test(seed) ? seed : '';
     return `<a class="line${winner ? ' is-winner' : ''}" href="${playerHref(name)}">${shown ? `<span class="seed">${esc(shown)}</span>` : ''}<span class="who">${esc(name)}</span></a>`;
   };
@@ -388,10 +455,25 @@ export function renderDraw(data: TournamentData, grade: string) {
   }
 
   const final = [...matches].sort((a, b) => roundNumber(b.round) - roundNumber(a.round) || a.id - b.id)[0];
-  const used = new Set<number>();
-  const tree = buildTie(final, matches, used);
-  const call = matchCall(final);
   const seeds = drawSeeds(data.entries, grade);
+  const note = `<p class="draw-note"><sub>Sign in to open a player's profile.</sub></p>`;
+  if (isRoundRobin(matches)) {
+    const rounds = [...new Set(matches.map((match) => match.round))].sort((a, b) => roundNumber(a) - roundNumber(b));
+    const blocks = rounds
+      .map((round) => {
+        const cells = matches
+          .filter((match) => match.round === round)
+          .sort((a, b) => a.id - b.id)
+          .map((match) => `<div class="cell">${cellBody(cellFrom({ match, homeFeed: null, awayFeed: null }, seeds, ''))}</div>`)
+          .join('');
+        return `<section class="side"><h3><span>${esc(roundLabel(round))}</span></h3><div class="also">${cells}</div></section>`;
+      })
+      .join('');
+    return `<div class="section-head"><h2>The draw</h2></div>${filters}${note}<p class="round-robin">Round robin: everyone plays everyone else once.</p><div class="sides">${blocks}</div>`;
+  }
+  const used = new Set<number>();
+  const tree = tieByNumber(final, matches, used) ?? buildTie(final, matches, used);
+  const call = matchCall(final);
   const finalist = call.winner ?? '';
   const sideSheet = (feed: DrawTie | null, player: string) => {
     if (!feed) return '<p class="muted">Bye to the final.</p>';
@@ -401,14 +483,13 @@ export function renderDraw(data: TournamentData, grade: string) {
   };
   const champion = call.winner
     ? `<div class="champion"><span class="eyebrow">Champion</span><strong>${linkedName(call.winner)}</strong><p>beat ${linkedName(call.loser ?? '')} <span>${esc(call.score)}</span></p></div>`
-    : `<div class="champion champion--open"><span class="eyebrow">Final</span><strong>${linkedName(final.home)} <span class="v">v</span> ${linkedName(final.away)}</strong></div>`;
+    : `<div class="champion champion--open"><span class="eyebrow">Final</span><strong>${pairing(final)}</strong></div>`;
   const side = (label: string, player: string, feed: DrawTie | null) =>
-    `<section class="side"><h3><span>${label}</span><strong>${linkedName(player)}</strong></h3>${sideSheet(feed, player)}</section>`;
+    `<section class="side"><h3><span>${label}</span>${undecided(player) ? '' : `<strong>${linkedName(player)}</strong>`}</h3>${sideSheet(feed, player)}</section>`;
   const orphans = matches.filter((match) => !used.has(match.id));
   const extra = orphans.length
     ? `<section class="side side--extra"><h3><span>Also played</span></h3><div class="also">${orphans.map((match) => cellBody(cellFrom({ match, homeFeed: null, awayFeed: null }, seeds, finalist))).map((body) => `<div class="cell">${body}</div>`).join('')}</div></section>`
     : '';
-  const note = `<p class="draw-note"><sub>Sign in to open a player's profile.</sub></p>`;
   return `<div class="section-head"><h2>The draw</h2></div>${filters}${note}${champion}<div class="sides">${side('Top half', final.home, tree.homeFeed)}${side('Bottom half', final.away, tree.awayFeed)}</div>${extra}`;
 }
 
@@ -443,7 +524,7 @@ export function renderBoard(data: TournamentData, state: BoardState) {
           ? `<p class="notice">${esc(live.note)}</p>`
           : `<div class="courts">${live.cards
               .map(({ court, match }) => {
-                const players = `${linkedName(match.home)} <span class="v">v</span> ${linkedName(match.away)}`;
+                const players = pairing(match);
                 const until = slotEnd(match);
                 const finish = `${String(Math.floor(until / 60)).padStart(2, '0')}:${String(until % 60).padStart(2, '0')}`;
                 return `<article class="court-card${live.heading.startsWith('Who') ? ' court-card--live' : ''}"><span class="eyebrow">${esc(court)}</span><strong>${esc(match.start)}–${esc(finish)}</strong><p>${players}</p><p class="muted">${esc(match.grade)}${match.round ? ` · ${esc(roundLabel(match.round))}` : ''}</p></article>`;
